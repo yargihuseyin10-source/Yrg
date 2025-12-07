@@ -1,0 +1,957 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Profesyonel Telefon Tamir & Alım-Satım — Tam Sürüm</title>
+<meta name="description" content="Profesyonel telefon tamir, bakım, alım-satım demo sitesi — tek dosya, gelişmiş özellikler." />
+<!-- Font Awesome (sosyal ikonlar) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="" crossorigin="anonymous">
+
+<style>
+/* =================== RESET & ROOT =================== */
+:root{
+  --bg:#061226; --panel:#071726; --card:#0d2636; --muted:#9fb4c8; --accent:#ff6a00;
+  --glass: rgba(255,255,255,0.03); --radius:12px; --maxw:1200px;
+  --success:#28a745; --danger:#ff4d4f; --trans: 0.22s ease;
+  --light-bg:#f7f7fb; --light-text:#0b1220;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg,#041522,#061227);
+  color:#e8f5ff;
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  -webkit-tap-highlight-color: transparent;
+  line-height:1.45;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* =================== LAYOUT CONTAINER =================== */
+.container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+/* =================== HEADER / NAV =================== */
+header.site-header{position:fixed;left:0;right:0;top:0;z-index:1200;background:linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.18));backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.02)}
+.navbar{height:72px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ff3b7a);display:flex;align-items:center;justify-content:center;font-weight:900;box-shadow:0 10px 30px rgba(0,0,0,0.5)}
+.brand h1{font-size:16px;margin:0}
+.brand small{display:block;color:var(--muted);font-size:12px}
+.main-nav ul{display:flex;gap:12px;list-style:none;align-items:center}
+.main-nav a{color:var(--muted);padding:8px 10px;border-radius:8px;font-weight:600;transition:all var(--trans)}
+.main-nav a:hover,.main-nav a.active{color:var(--accent);background:rgba(255,255,255,0.02)}
+.tools{display:flex;align-items:center;gap:10px}
+
+/* search */
+.search {display:flex;align-items:center;background:var(--glass);padding:6px 10px;border-radius:10px}
+.search input{background:transparent;border:0;color:#eaf6ff;outline:none;width:180px}
+
+/* buttons */
+.btn{padding:8px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:800;transition:all var(--trans)}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+.btn-primary{background:linear-gradient(90deg,var(--accent),#ff3b7a);color:#fff}
+.small{font-size:13px;color:var(--muted)}
+
+/* fab / cart */
+.cart-fab{position:fixed;right:18px;bottom:18px;background:linear-gradient(90deg,var(--accent),#ff3b7a);padding:12px 14px;border-radius:999px;color:#fff;z-index:1400;box-shadow:0 18px 40px rgba(0,0,0,0.5);cursor:pointer}
+.fab-count{font-weight:900;margin-left:8px}
+
+/* =================== HERO =================== */
+main{padding-top:92px}
+.hero{min-height:86vh;display:flex;align-items:center;padding:44px 0}
+.hero-inner{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:36px;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+.hero-title{font-size:38px;line-height:1.02;margin-bottom:10px}
+.hero-desc{color:var(--muted);margin-bottom:18px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:10px;margin-top:18px}
+
+/* aside quick */
+.aside-card{background:linear-gradient(180deg,#061327,#071827);padding:18px;border-radius:12px;color:#eaf6ff;box-shadow:0 12px 30px rgba(0,0,0,0.4)}
+
+/* =================== SECTIONS =================== */
+.section{padding:56px 20px}
+.section .head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.section .title{font-size:20px;color:#eaf3ff}
+.section .subtitle{color:var(--muted);font-size:13px}
+
+/* =================== SERVICES =================== */
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.service{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,0.45);transition:transform .22s}
+.service:hover{transform:translateY(-8px)}
+.service .icon{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ff3b7a);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+
+/* =================== PRODUCTS =================== */
+.products-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.filters{display:flex;gap:10px;align-items:center}
+.filter, .select, .sort{padding:10px;border-radius:10px;border:0;background:var(--glass);color:#eaf6ff}
+
+/* grid */
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.product{background:var(--card);border-radius:12px;overflow:hidden;transition:transform .22s;box-shadow:0 12px 40px rgba(0,0,0,0.45)}
+.product:hover{transform:translateY(-8px)}
+.product-media{height:180px;background:linear-gradient(135deg,#061226,#071227);display:flex;align-items:center;justify-content:center}
+.product-body{padding:12px}
+.product-title{font-weight:800;margin-bottom:6px}
+.product-meta{display:flex;justify-content:space-between;align-items:center}
+.price{color:var(--accent);font-weight:900;font-size:16px}
+.badge-new{background:#11c26d;padding:4px 8px;border-radius:999px;color:white;font-weight:700;font-size:12px}
+
+/* product actions */
+.product-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+
+/* =================== CART PANEL (right slide) =================== */
+#cart-panel{position:fixed;right:20px;top:88px;width:380px;max-height:78vh;background:linear-gradient(180deg,#071726,#051322);padding:12px;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,0.7);overflow:auto;display:none;z-index:1410}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.02)}
+.qty{display:flex;align-items:center;gap:6px}
+.small-muted{font-size:13px;color:var(--muted)}
+
+/* =================== CAMPAIGN COUNTDOWN =================== */
+.campaign{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;border-radius:12px;background:linear-gradient(90deg,#0b2a3b,#072033);text-align:center}
+.countdown{display:flex;gap:12px;margin-top:12px}
+.countdown .box{background:rgba(255,255,255,0.03);padding:10px 14px;border-radius:8px;font-weight:800}
+
+/* =================== TESTIMONIALS =================== */
+.testimonials{display:flex;gap:12px;align-items:center;overflow:hidden}
+.testimonial{background:var(--glass);padding:18px;border-radius:12px;min-width:260px;box-shadow:0 12px 40px rgba(0,0,0,0.4)}
+.rating{color:#ffd166}
+
+/* =================== GALLERY / LIGHTBOX =================== */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.gallery .tile{height:120px;border-radius:8px;background:linear-gradient(135deg,#0d2a3a,#092033);cursor:pointer;transition:transform .18s;background-size:cover;background-position:center}
+.gallery .tile:hover{transform:scale(1.03)}
+#lightbox{position:fixed;inset:0;background:rgba(0,0,0,0.9);display:none;align-items:center;justify-content:center;z-index:1500}
+#lightbox img{max-width:95%;max-height:90%;border-radius:10px}
+
+/* =================== FAQ / BLOG / TEAM =================== */
+.faq .item{background:var(--glass);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.faq .q{padding:12px;cursor:pointer;font-weight:700}
+.faq .a{display:none;padding:12px;border-top:1px solid rgba(255,255,255,0.02);color:var(--muted)}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+/* =================== CONTACT & FOOTER =================== */
+.contact-grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+.contact-card{background:linear-gradient(180deg,#071227,#061224);padding:14px;border-radius:12px}
+footer.site-footer{padding:28px 0;background:linear-gradient(180deg,#020417,#061226);color:var(--muted)}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.socials{display:flex;gap:10px;align-items:center}
+.socials a{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,0.02);color:var(--muted);text-decoration:none}
+.socials a i{font-size:18px}
+
+/* toast */
+.toast{position:fixed;right:20px;bottom:20px;background:#062f2f;color:#dff7ff;padding:12px 16px;border-radius:10px;display:none;z-index:1600}
+
+/* theme toggles - light theme classes will override some vars via body.light */
+body.light{background:var(--light-bg);color:var(--light-text)}
+body.light .hero{background:linear-gradient(135deg,#ffecd1,#ffd6b3)}
+body.light .product{background:#fff;color:#0b1220}
+body.light .service{background:#fff;color:#0b1220}
+body.light header.site-header{background:#fff;border-bottom:1px solid rgba(0,0,0,0.06)}
+body.light .btn-ghost{border:1px solid rgba(0,0,0,0.06)}
+
+/* responsive */
+@media(max-width:1100px){ .products-grid{grid-template-columns:repeat(3,1fr)} .services-grid{grid-template-columns:repeat(2,1fr)} .hero-inner{grid-template-columns:1fr 360px} .gallery{grid-template-columns:repeat(3,1fr)} .blog-grid{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:820px){ .products-grid{grid-template-columns:repeat(2,1fr)} .hero-inner{grid-template-columns:1fr} .contact-grid{grid-template-columns:1fr} nav ul{display:none} .search input{width:120px} .gallery{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:520px){ .products-grid{grid-template-columns:1fr} .services-grid{grid-template-columns:1fr} .team-grid{grid-template-columns:1fr} #cart-panel{right:8px;left:8px;width:auto} .hero-title{font-size:24px} .hero-card{padding:20px} }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" role="banner">
+  <div class="container navbar" role="navigation" aria-label="Üst menü">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="logo" aria-hidden="true">📱</div>
+      <div>
+        <h1 style="font-size:16px;margin:0">Tamir & Cep-Mobile</h1>
+        <small class="small" id="tagline">Profesyonel servis — garantiyle</small>
+      </div>
+      <nav class="main-nav" aria-label="Ana menü">
+        <ul>
+          <li><a href="#home" class="nav-link active">Ana Sayfa</a></li>
+          <li><a href="#services" class="nav-link">Hizmetler</a></li>
+          <li><a href="#products" class="nav-link">Ürünler</a></li>
+          <li><a href="#contact" class="nav-link">İletişim</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="tools" role="toolbar" aria-label="Araçlar">
+      <div class="search" role="search">
+        <svg width="14" height="14" viewBox="0 0 24 24" style="opacity:.9;margin-right:8px"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2"/></svg>
+        <input id="globalSearch" placeholder="Ürün veya hizmet ara..." aria-label="Ara">
+      </div>
+
+      <button class="btn btn-ghost" id="langBtn" title="Dil değiştir">EN</button>
+      <button class="btn btn-ghost" id="themeBtn" title="Tema">🌙</button>
+      <button class="btn btn-primary" onclick="openAdmin()" title="Admin (demo)">Admin</button>
+      <button class="cart-fab" id="cartFab" title="Sepet" onclick="toggleCartPanel()" aria-expanded="false">🛒 <span id="fabCount" class="fab-count">0</span></button>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN / HERO -->
+<main>
+  <section id="home" class="hero" aria-labelledby="heroHeading">
+    <div class="hero-inner">
+      <div class="hero-card" role="region" aria-label="Tanıtım">
+        <h2 class="hero-title" id="heroHeading">Hızlı & Güvenilir Telefon Tamiri — Garantiyle</h2>
+        <p class="hero-desc">Orijinal veya yüksek kaliteli yedek parçalar, uzman teknisyenler, hızlı servis ve uygun fiyatlar. Alım-satım & ikinci el değerlendirme.</p>
+
+        <div class="cta-row">
+          <button class="btn btn-primary" onclick="scrollToSection('products')">Mağazayı Gör</button>
+          <button class="btn btn-ghost" onclick="openQuick()">Hızlı Teklif</button>
+          <button class="btn btn-ghost" onclick="openPaymentDemo()">Ödeme (Demo)</button>
+        </div>
+
+        <div class="stats" aria-hidden="true">
+          <div style="background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:999px">✔ <strong id="statRep">1524</strong> Tamir</div>
+          <div style="background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:999px">😊 <strong id="statCust">1210</strong> Müşteri</div>
+          <div style="background:rgba(255,255,255,0.03);padding:8px 12px;border-radius:999px">⏱ Hızlı Teslim</div>
+        </div>
+      </div>
+
+      <aside class="aside-card" aria-label="Hızlı işlem">
+        <h4 style="margin:0 0 8px">Hızlı Randevu / Teklif</h4>
+        <input id="quick_model" placeholder="Model (örn: iPhone 12)" style="width:100%;padding:10px;border-radius:8px;border:0;background:var(--glass);color:#eaf6ff;margin-bottom:8px">
+        <select id="quick_service" style="width:100%;padding:10px;border-radius:8px;border:0;background:var(--glass);color:#eaf6ff;margin-bottom:8px">
+          <option>Seçiniz — Hizmet</option>
+          <option>Ekran Değişimi</option>
+          <option>Batarya Değişimi</option>
+          <option>Yazılım & Veri Kurtarma</option>
+        </select>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-primary" onclick="submitQuick()">Gönder</button>
+          <button class="btn btn-ghost" onclick="openContact()">İletişim</button>
+        </div>
+
+        <hr style="border:none;border-top:1px dashed rgba(255,255,255,0.03);margin:12px 0">
+        <div class="small">Hızlı destek: <a href="tel:+905344883746" style="color:var(--accent)">+90 534 488 37 46</a></div>
+        <div style="margin-top:8px"><a href="https://wa.me/905344883746" target="_blank" style="color:#25D366">WhatsApp ile yaz</a></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section container" aria-labelledby="servicesTitle">
+    <div class="head">
+      <div>
+        <div class="title" id="servicesTitle">Hizmetlerimiz</div>
+        <div class="subtitle">Ekran, batarya, anakart, yazılım — her model için uzman destek.</div>
+      </div>
+      <div class="small">Garanti: 3-12 ay · Hızlı servis</div>
+    </div>
+
+    <div class="services-grid">
+      <div class="service" aria-label="Ekran Değişimi">
+        <div class="icon">📺</div>
+        <h4>Ekran Değişimi</h4>
+        <div class="small-muted">Orijinal cam veya yüksek kaliteli muadil. Test ve doğrulama.</div>
+      </div>
+
+      <div class="service" aria-label="Batarya Değişimi">
+        <div class="icon">🔋</div>
+        <h4>Batarya Değişimi</h4>
+        <div class="small-muted">Test edilmiş, güvenli batarya montajı.</div>
+      </div>
+
+      <div class="service" aria-label="Anakart">
+        <div class="icon">🔧</div>
+        <h4>Anakart & Donanım</h4>
+        <div class="small-muted">İleri onarım, yonga değişimi, mikro lehim.</div>
+      </div>
+
+      <div class="service" aria-label="Yazılım">
+        <div class="icon">💾</div>
+        <h4>Yazılım & Veri</h4>
+        <div class="small-muted">Yedekleme, veri kurtarma, temiz kurulum.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="section container" aria-labelledby="productsTitle">
+    <div class="head">
+      <div>
+        <div class="title" id="productsTitle">Mağaza & İkinci El</div>
+        <div class="subtitle">Güncel stok, test edilmiş ikinci el cihazlar, garantili satış.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <input id="filterSearch" class="filter" placeholder="Model, marka ara..." title="Ürün ara">
+        <select id="filterBrand" class="select"><option value="">Tümü</option><option>iPhone</option><option>Samsung</option><option>Xiaomi</option><option>Huawei</option></select>
+        <select id="sortBy" class="sort"><option value="new">Yeni</option><option value="price-asc">Fiyat ↑</option><option value="price-desc">Fiyat ↓</option></select>
+        <button class="btn btn-ghost" onclick="openAdmin()">Ürün Ekle (Admin)</button>
+      </div>
+    </div>
+
+    <div id="productsGrid" class="products-grid" style="margin-top:18px"></div>
+
+    <div style="text-align:center;margin-top:18px">
+      <button id="loadMoreBtn" class="btn btn-primary" onclick="loadMore()">Daha Fazla Yükle</button>
+    </div>
+  </section>
+
+  <!-- CAMPAIGN -->
+  <section id="campaign" class="section container">
+    <div class="campaign">
+      <h3 style="margin:0">Haftanın Kampanyası</h3>
+      <p class="small-muted">Ekran değişimlerinde <strong>%20</strong> indirim — stoklarla sınırlı.</p>
+
+      <div class="countdown" id="countdown" aria-hidden="true" style="margin-top:12px">
+        <div class="box"><div id="cdDays">0</div><div class="small-muted">Gün</div></div>
+        <div class="box"><div id="cdHours">0</div><div class="small-muted">Saat</div></div>
+        <div class="box"><div id="cdMins">0</div><div class="small-muted">Dakika</div></div>
+        <div class="box"><div id="cdSecs">0</div><div class="small-muted">Saniye</div></div>
+      </div>
+
+      <div style="margin-top:12px"><button class="btn btn-primary" onclick="scrollToSection('products')">Kampanyalı Ürünleri Gör</button></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="section container">
+    <div class="head">
+      <div>
+        <div class="title">Müşteri Yorumları</div>
+        <div class="subtitle">Gerçek müşteri puanları & geri bildirimler</div>
+      </div>
+      <div class="small">Toplam <strong id="reviewCount">0</strong> yorum</div>
+    </div>
+
+    <div id="testiWrap" class="testimonials" style="margin-top:18px"></div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="section container">
+    <div class="title">Galeri — Öncesi / Sonrası</div>
+    <div id="galleryGrid" class="gallery" style="margin-top:12px"></div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="section container">
+    <div class="title">SSS</div>
+    <div class="faq" style="margin-top:12px">
+      <div class="item">
+        <div class="q" onclick="toggleFaq(this)">Tamir süresi ne kadar?</div>
+        <div class="a">Çoğu işlem 1 iş günü; kompleks işler 3-7 iş günü sürebilir.</div>
+      </div>
+      <div class="item">
+        <div class="q" onclick="toggleFaq(this)">Garanti var mı?</div>
+        <div class="a">Evet; yapılan işleme göre 3-12 ay garanti sağlanır.</div>
+      </div>
+      <div class="item">
+        <div class="q" onclick="toggleFaq(this)">Ödeme seçenekleri nelerdir?</div>
+        <div class="a">Nakit, kredi kartı ve online ödeme (demo) kabul ediliyor.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG -->
+  <section id="blog" class="section container">
+    <div class="title">Blog & İpuçları</div>
+    <div id="blogGrid" class="blog-grid" style="margin-top:12px"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section container">
+    <div class="head">
+      <div>
+        <div class="title">İletişim</div>
+        <div class="subtitle">Bizimle iletişime geçin — hızlı dönüş sağlanır</div>
+      </div>
+      <div class="small">Çalışma saatleri: 09:00 - 19:00</div>
+    </div>
+
+    <div class="contact-grid" style="margin-top:18px">
+      <div>
+        <form id="contactForm">
+          <label class="small">Adınız</label>
+          <input id="contactName" required style="width:100%;padding:10px;border-radius:8px;border:0;background:var(--glass);color:#eaf6ff;margin-bottom:8px" />
+          <label class="small">E-posta</label>
+          <input id="contactEmail" type="email" required style="width:100%;padding:10px;border-radius:8px;border:0;background:var(--glass);color:#eaf6ff;margin-bottom:8px" />
+          <label class="small">Mesaj</label>
+          <textarea id="contactMsg" rows="6" style="width:100%;padding:10px;border-radius:8px;border:0;background:var(--glass);color:#eaf6ff;margin-bottom:8px"></textarea>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-primary" type="submit">Gönder</button>
+            <button type="button" class="btn btn-ghost" onclick="openPaymentDemo()">Ödeme</button>
+          </div>
+        </form>
+      </div>
+
+      <aside class="contact-card">
+        <h4 style="margin:0 0 8px">İletişim Bilgileri</h4>
+        <p class="small-muted">Telefon: <a href="tel:+905554443322" style="color:var(--accent)">+90 534 488 37 46</a></p>
+        <p class="small-muted">E-posta: <a href="mailto:info@example.com" style="color:var(--accent)">yargihuseyin10@gmail.com</a></p>
+        <div style="margin-top:10px">
+          <div style="font-weight:700;margin-bottom:6px">Sosyal</div>
+          <div style="display:flex;gap:8px">
+            <a class="social" title="Facebook" href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a class="social" title="Instagram" href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a class="social" title="WhatsApp" href="https://wa.me/905554443322" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a class="social" title="Twitter" href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a class="social" title="YouTube" href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<!-- CART PANEL (right slide) -->
+<div id="cart-panel" aria-hidden="true"></div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" style="display:none" role="dialog" aria-hidden="true"><img id="lightImage" src="" alt="" style="max-width:95%;max-height:90%;border-radius:10px"></div>
+
+<!-- MODAL (admin, product detail, quickform) -->
+<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);align-items:center;justify-content:center;z-index:1600">
+  <div style="background:linear-gradient(180deg,#071227,#051222);padding:18px;border-radius:12px;max-width:920px;width:94%;color:#eef9ff">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h3 id="modalTitle">Başlık</h3>
+      <div>
+        <button class="btn btn-ghost" onclick="closeModal()">Kapat</button>
+      </div>
+    </div>
+    <div id="modalBody" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<!-- PAYMENT DEMO -->
+<div id="paymentDemo" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);align-items:center;justify-content:center;z-index:1650">
+  <div style="background:linear-gradient(180deg,#071227,#051222);padding:18px;border-radius:12px;max-width:480px;width:94%;color:#eef9ff">
+    <h3>Ödeme (Demo)</h3>
+    <p class="small-muted">Sepet toplamı: <strong id="demoTotal">0</strong></p>
+    <input id="cardName" placeholder="Kart üzerindeki isim" style="width:100%;padding:10px;border-radius:8px;border:0;background:var(--glass);color:#eaf6ff;margin-bottom:8px">
+    <input id="cardNumber" placeholder="Kart numarası" style="width:100%;padding:10px;border-radius:8px;border:0;background:var(--glass);color:#eaf6ff;margin-bottom:8px">
+    <div style="display:flex;gap:8px">
+      <input placeholder="MM/YY" style="flex:1;padding:10px;border-radius:8px;border:0;background:var(--glass);color:#eaf6ff">
+      <input placeholder="CVV" style="width:120px;padding:10px;border-radius:8px;border:0;background:var(--glass);color:#eaf6ff">
+    </div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn btn-primary" onclick="simulateCheckout()">Ödeme Yap (Demo)</button>
+      <button class="btn btn-ghost" onclick="closePaymentDemo()">Kapat</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <div style="font-weight:800">Yargı & Cep-mobile</div>
+      <div class="small-muted">© <span id="year"></span> — Tüm hakları saklıdır.</div>
+    </div>
+    <nav class="socials" aria-label="Sosyal medya">
+      <a href="#" title="Facebook" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" title="Instagram" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="https://wa.me/905344883746" title="WhatsApp" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="#" title="Twitter" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+      <a href="#" title="YouTube" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* ================= SAFE localStorage ================= */
+const inMemory = {};
+function safeSet(key, value){
+  try{ localStorage.setItem(key, JSON.stringify(value)); }
+  catch(e){ inMemory[key] = value; }
+}
+function safeGet(key, fallback){
+  try{ const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+  catch(e){ return inMemory[key] ?? fallback; }
+}
+
+/* ================= DEMO DATA ================= */
+let PRODUCTS = safeGet('prod_demo_v2', null);
+if(!PRODUCTS){
+  PRODUCTS = [
+    {id:1,name:"iPhone 12 - 64GB",brand:"iPhone",price:8500,desc:"Garantili, temiz ikinci el.",new:true,stock:3},
+    {id:2,name:"Samsung S21 - 128GB",brand:"Samsung",price:7200,desc:"Performant Samsung S21.",new:false,stock:5},
+    {id:3,name:"Xiaomi Mi 11 - 128GB",brand:"Xiaomi",price:6000,desc:"Uygun fiyat performans",new:false,stock:2},
+    {id:4,name:"iPhone 11 - 64GB",brand:"iPhone",price:6500,desc:"Bakımlı iPhone 11.",new:false,stock:4},
+    {id:5,name:"Samsung A52 - 128GB",brand:"Samsung",price:4200,desc:"Günlük kullanım için ideal.",new:false,stock:6},
+    {id:6,name:"Huawei P40 - 128GB",brand:"Huawei",price:5200,desc:"İyi durumda, test edildi.",new:false,stock:3},
+    {id:7,name:"OnePlus 9 - 128GB",brand:"OnePlus",price:8200,desc:"Hızlı performans, temiz.",new:true,stock:2},
+    {id:8,name:"Google Pixel 5 - 128GB",brand:"Google",price:7600,desc:"Temiz, garantili.",new:false,stock:4},
+    {id:9,name:"iPhone SE - 64GB",brand:"iPhone",price:4200,desc:"Kompakt ve güçlü.",new:false,stock:8},
+    {id:10,name:"Samsung A12 - 64GB",brand:"Samsung",price:3200,desc:"Günlük kullanım için.",new:false,stock:10},
+    {id:11,name:"Xiaomi Redmi Note 10",brand:"Xiaomi",price:3500,desc:"F/P ürünü.",new:false,stock:9},
+    {id:12,name:"Sony Xperia 5",brand:"Sony",price:9500,desc:"Premium cihaz.",new:true,stock:1}
+  ];
+  safeSet('prod_demo_v2', PRODUCTS);
+}
+
+let REVIEWS = safeGet('rev_demo_v2', null) || [
+  {id:1,name:"Ahmet Y",text:"Telefonum aynı gün tamir edildi, çok memnun kaldım.",rating:5},
+  {id:2,name:"Elif K",text:"Parçalar orijinal gibiydi, servis hızlı.",rating:5},
+  {id:3,name:"Murat D",text:"İkinci el cihazım tertemiz geldi.",rating:4}
+];
+
+let POSTS = safeGet('posts_demo_v2', null) || [
+  {id:1,title:"Batarya Ömrünü Uzatma",excerpt:"Basit alışkanlıklarla batarya sağlığınızı koruyun."},
+  {id:2,title:"Ekran Koruma Rehberi",excerpt:"Hangi koruyucu tercihi daha iyi?"},
+  {id:3,title:"Yedek Parça Kalitesi",excerpt:"Orijinal ve OEM farkları."}
+];
+
+/* ================= APP STATE ================= */
+let CART = safeGet('cart_demo_v2', []);
+let lang = safeGet('lang_demo_v2','tr');
+let themeLight = safeGet('theme_demo_v2', false);
+let productsPage = 1;
+const pageSize = 6;
+
+/* ================= UTILITIES ================= */
+const $ = id => document.getElementById(id);
+function toast(msg, ms=2600){
+  const t = $('toast'); if(!t) return;
+  t.innerText = msg; t.style.display='block';
+  setTimeout(()=> t.style.display='none', ms);
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+function currency(tl){
+  // digit-by-digit formatting to avoid arithmetic mistakes
+  const n = Number(tl) || 0;
+  const parts = n.toFixed(2).split('.');
+  let int = parts[0], dec = parts[1];
+  let out = '';
+  for(let i=int.length-1,c=0;i>=0;i--){ out = int[i] + out; c++; if(c===3 && i!==0){ out = '.' + out; c=0; } }
+  return out + ',' + dec + ' ₺';
+}
+
+/* ============== SCROLL HELP ============== */
+function scrollToSection(id){
+  const el = document.getElementById(id);
+  if(!el) return;
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ================= PRODUCTS RENDER ================= */
+function renderProducts(page=1){
+  const grid = $('productsGrid');
+  if(!grid) return;
+  grid.innerHTML = '';
+  let list = PRODUCTS.slice(0, page * pageSize);
+  const q = $('filterSearch') ? $('filterSearch').value.trim().toLowerCase() : '';
+  const brand = $('filterBrand') ? $('filterBrand').value : '';
+  const sort = $('sortBy') ? $('sortBy').value : '';
+  if(q) list = list.filter(p => (p.name + ' ' + p.brand + ' ' + p.desc).toLowerCase().includes(q));
+  if(brand) list = list.filter(p=>p.brand===brand);
+  if(sort === 'price-asc') list.sort((a,b)=>a.price-b.price);
+  if(sort === 'price-desc') list.sort((a,b)=>b.price-a.price);
+  if(sort === 'new') list.sort((a,b)=> (b.new?1:0) - (a.new?1:0) );
+
+  list.forEach(p=>{
+    const el = document.createElement('div');
+    el.className = 'product';
+    el.innerHTML = `
+      <div class="product-media" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="110" height="110" style="opacity:.95"><rect x="6" y="3" width="12" height="18" rx="2" stroke="#fff" stroke-opacity=".12" stroke-width="0.9" fill="rgba(255,255,255,0.02)"/><circle cx="12" cy="17" r="1.2" fill="#fff"/></svg>
+      </div>
+      <div class="product-body">
+        <div style="display:flex;justify-content:space-between;align-items:start">
+          <div>
+            <div class="product-title">${escapeHtml(p.name)}</div>
+            <div class="small-muted" style="margin-top:4px">${escapeHtml(p.brand)} · ${escapeHtml(p.desc)}</div>
+          </div>
+          <div style="text-align:right">
+            <div class="price">${currency(p.price)}</div>
+            ${p.new?'<div style="margin-top:6px"><span class="badge-new">YENİ</span></div>':''}
+          </div>
+        </div>
+        <div class="product-actions">
+          <button class="btn btn-ghost" onclick='openProduct(${p.id})'>Detay</button>
+          <button class="btn btn-primary" onclick='addToCart(${p.id})'>Sepete Ekle</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(el);
+  });
+
+  const loadMoreBtn = $('loadMoreBtn');
+  if(loadMoreBtn) loadMoreBtn.style.display = (PRODUCTS.length > page * pageSize) ? 'inline-block' : 'none';
+}
+
+/* load more */
+function loadMore(){ productsPage++; renderProducts(productsPage); }
+
+/* ============== PRODUCT MODAL ============== */
+function openProduct(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  if(!p) return;
+  const html = `
+    <div style="display:flex;gap:12px;align-items:flex-start">
+      <div style="flex:1">
+        <div style="background:linear-gradient(135deg,#052033,#0b2a3b);height:260px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800">${escapeHtml(p.name)}</div>
+      </div>
+      <div style="flex:1">
+        <h3 style="margin:0 0 6px">${escapeHtml(p.name)}</h3>
+        <p style="color:var(--muted);margin:0 0 8px">${escapeHtml(p.desc)}</p>
+        <p style="color:var(--accent);font-weight:800">${currency(p.price)}</p>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="btn btn-primary" onclick="addToCart(${p.id})">Sepete Ekle</button>
+          <button class="btn btn-ghost" onclick="closeModal()">Kapat</button>
+        </div>
+      </div>
+    </div>`;
+  openModal('Ürün Detayı', html);
+}
+
+/* ============== CART ================= */
+function saveCart(){ safeSet('cart_demo_v2', CART); renderCartPanel(); updateFab(); }
+function updateFab(){ const el = $('fabCount'); if(el) el.innerText = CART.length; }
+function addToCart(productId){
+  const p = PRODUCTS.find(x=>x.id===productId);
+  if(!p){ toast('Ürün bulunamadı'); return; }
+  // add or increase qty
+  const existing = CART.find(c=>c.id===p.id);
+  if(existing){ existing.qty += 1; } else { CART.push({id:p.id,name:p.name,price:p.price,qty:1}); }
+  saveCart();
+  toast(p.name + ' sepete eklendi');
+  openCartPanel();
+}
+function removeFromCart(index){ CART.splice(index,1); saveCart(); }
+function changeQty(index, delta){ if(!CART[index]) return; CART[index].qty = Math.max(1, CART[index].qty + delta); saveCart(); }
+function cartSum(){
+  let s = 0; for(let i=0;i<CART.length;i++) s += CART[i].price * CART[i].qty; return s;
+}
+
+function renderCartPanel(){
+  const panel = $('cart-panel');
+  if(!panel) return;
+  panel.style.display='block';
+  panel.innerHTML = `<h4 style="margin:6px 0;color:#fff">Sepetiniz (${CART.length})</h4>`;
+  if(CART.length===0){
+    panel.innerHTML += '<div style="color:var(--muted);padding:12px">Sepetiniz boş</div>';
+    panel.innerHTML += `<div style="margin-top:12px"><button class="btn btn-primary" onclick="closeCartPanel()">Kapat</button></div>`;
+    return;
+  }
+  let total = 0;
+  CART.forEach((it, idx)=>{
+    const sub = it.price * it.qty; total += sub;
+    const row = document.createElement('div'); row.className='cart-item';
+    row.innerHTML = `<div style="flex:1">
+        <div style="font-weight:800">${escapeHtml(it.name)}</div>
+        <div class="small-muted">${currency(it.price)} x ${it.qty} = ${currency(sub)}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+        <div class="qty">
+          <button class="btn btn-ghost" onclick="changeQty(${idx},-1)">-</button>
+          <div style="padding:6px 10px;background:rgba(255,255,255,0.02);border-radius:6px">${it.qty}</div>
+          <button class="btn btn-ghost" onclick="changeQty(${idx},1)">+</button>
+        </div>
+        <button class="btn btn-ghost" style="color:var(--danger)" onclick="removeFromCart(${idx})">Sil</button>
+      </div>`;
+    panel.appendChild(row);
+  });
+  const foot = document.createElement('div'); foot.style.marginTop='12px';
+  foot.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:800;color:var(--muted)">Toplam</div><div style="font-weight:900;color:var(--accent)">${currency(total)}</div></div>
+    <div style="margin-top:12px;display:flex;gap:8px"><button class="btn btn-primary" onclick="openPaymentDemo()">Ödeme (Demo)</button><button class="btn btn-ghost" onclick="closeCartPanel()">Kapat</button></div>`;
+  panel.appendChild(foot);
+}
+
+function openCartPanel(){ renderCartPanel(); }
+function closeCartPanel(){ const p = $('cart-panel'); if(p) p.style.display='none'; }
+function toggleCartPanel(){ const p = $('cart-panel'); if(p.style.display==='block') closeCartPanel(); else openCartPanel(); }
+
+/* ============== PAYMENT DEMO ================== */
+function openPaymentDemo(){
+  if(CART.length===0){ toast('Sepetiniz boş — önce ürün ekleyin'); return; }
+  const demoTotal = $('demoTotal'); if(demoTotal) demoTotal.innerText = currency(cartSum());
+  const pd = $('paymentDemo'); if(pd) pd.style.display='flex';
+}
+function closePaymentDemo(){ const pd = $('paymentDemo'); if(pd) pd.style.display='none'; }
+function simulateCheckout(){
+  toast('Demo ödeme başarılı — teşekkürler!');
+  CART = []; saveCart(); closePaymentDemo();
+}
+
+/* ============== MODAL UTIL ================== */
+function openModal(title, html){
+  const mt = $('modalTitle'); const mb = $('modalBody');
+  if(mt) mt.innerText = title;
+  if(mb) mb.innerHTML = html;
+  const m = $('modal'); if(m) m.style.display = 'flex';
+}
+function closeModal(){ const m = $('modal'); if(m) m.style.display = 'none'; }
+
+/* ============== ADMIN DEMO ================== */
+function openAdmin(){
+  const html = `
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <div style="flex:1;min-width:280px">
+        <h4 style="margin-top:0">Yeni Ürün Ekle</h4>
+        <input id="adm_name" placeholder="Ürün adı" style="width:100%;padding:8px;border-radius:8px;margin-bottom:8px"><br>
+        <input id="adm_brand" placeholder="Marka" style="width:48%;padding:8px;border-radius:8px;margin-bottom:8px;display:inline-block">
+        <input id="adm_price" placeholder="Fiyat (TL)" style="width:48%;padding:8px;border-radius:8px;margin-bottom:8px;display:inline-block"><br>
+        <textarea id="adm_desc" placeholder="Açıklama" style="width:100%;padding:8px;border-radius:8px;margin-bottom:8px"></textarea>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-primary" onclick="adminAddProduct()">Ekle</button>
+          <button class="btn btn-ghost" onclick="closeModal()">Kapat</button>
+        </div>
+        <hr style="border:none;border-top:1px dashed rgba(255,255,255,0.03);margin:12px 0">
+        <h4>CSV ile Toplu Ekle (format: name,brand,price,desc)</h4>
+        <textarea id="adm_csv" placeholder="satır1: Ürün,Marka,1000,Açıklama" style="width:100%;height:100px;padding:8px;border-radius:8px"></textarea><br>
+        <button class="btn btn-primary" onclick="adminImportCSV()">CSV İçe Aktar</button>
+      </div>
+      <div style="flex:1;min-width:280px">
+        <h4>Mevcut Ürünler</h4>
+        <div id="adminList" style="max-height:360px;overflow:auto;padding-right:6px"></div>
+      </div>
+    </div>`;
+  openModal('Admin Paneli (Demo)', html);
+  renderAdminList();
+}
+
+function adminAddProduct(){
+  const name = $('adm_name') ? $('adm_name').value.trim() : '';
+  const brand = $('adm_brand') ? $('adm_brand').value.trim() : '';
+  const price = Number($('adm_price') ? $('adm_price').value : 0);
+  const desc = $('adm_desc') ? $('adm_desc').value.trim() : '';
+  if(!name || !brand || !price){ toast('Lütfen tüm alanları doldurun'); return; }
+  const id = PRODUCTS.length ? Math.max(...PRODUCTS.map(p=>p.id))+1 : 1;
+  PRODUCTS.unshift({id,name,brand,price,desc,new:true,stock:5});
+  safeSet('prod_demo_v2', PRODUCTS);
+  renderProducts(productsPage);
+  renderAdminList();
+  toast('Ürün eklendi (demo)');
+}
+
+function adminImportCSV(){
+  const txt = $('adm_csv') ? $('adm_csv').value.trim() : '';
+  if(!txt){ toast('CSV alanı boş'); return; }
+  const lines = txt.split(/\r?\n/);
+  let added = 0;
+  lines.forEach(line=>{
+    const parts = line.split(',');
+    if(parts.length>=3){
+      const name = (parts[0]||'').trim();
+      const brand = (parts[1]||'').trim();
+      const price = Number((parts[2]||'').trim());
+      const desc = (parts[3]||'').trim();
+      if(name && brand && price){
+        const id = PRODUCTS.length ? Math.max(...PRODUCTS.map(p=>p.id))+1 : 1;
+        PRODUCTS.push({id,name,brand,price,desc,new:false,stock:3});
+        added++;
+      }
+    }
+  });
+  if(added>0){
+    safeSet('prod_demo_v2', PRODUCTS);
+    renderProducts(productsPage);
+    renderAdminList();
+    toast(added + ' ürün eklendi (CSV)');
+  } else {
+    toast('CSV formatı hatalı ya da uygun veri yok');
+  }
+}
+
+function renderAdminList(){
+  const container = $('adminList');
+  if(!container) return;
+  container.innerHTML = '';
+  PRODUCTS.slice(0,50).forEach(p=>{
+    const d = document.createElement('div'); d.style.padding='8px 0'; d.style.borderBottom='1px dashed rgba(255,255,255,0.02)';
+    d.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center">
+      <div><strong>${escapeHtml(p.name)}</strong><div class="small-muted">${escapeHtml(p.brand)} · ${currency(p.price)}</div></div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <button class="btn btn-ghost" onclick="adminRemove(${p.id})">Sil</button>
+      </div>
+    </div>`;
+    container.appendChild(d);
+  });
+}
+function adminRemove(id){
+  PRODUCTS = PRODUCTS.filter(x=>x.id!==id);
+  safeSet('prod_demo_v2', PRODUCTS);
+  renderProducts(productsPage);
+  renderAdminList();
+  toast('Ürün silindi (demo)');
+}
+
+/* ============== REVIEWS / BLOG / GALLERY ============== */
+let reviewInterval = null;
+function renderReviews(){
+  const wrap = $('testiWrap'); if(!wrap) return;
+  wrap.innerHTML = '';
+  REVIEWS.forEach(r=>{
+    const el = document.createElement('div'); el.className = 'testimonial';
+    el.innerHTML = `<p>"${escapeHtml(r.text)}"</p><div style="font-weight:800">${escapeHtml(r.name)}</div><div class="rating">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>`;
+    wrap.appendChild(el);
+  });
+  const rc = $('reviewCount'); if(rc) rc.innerText = REVIEWS.length;
+  const items = wrap.querySelectorAll('.testimonial');
+  if(items.length===0){ wrap.innerHTML = '<div style="color:var(--muted)">Yorum yok</div>'; return; }
+  items.forEach((it,i)=> it.style.display = i===0 ? 'block' : 'none');
+  // clear previous interval to avoid duplicates
+  if(reviewInterval) clearInterval(reviewInterval);
+  let idx = 0;
+  reviewInterval = setInterval(()=>{ 
+    items[idx].style.display='none'; 
+    idx=(idx+1)%items.length; 
+    items[idx].style.display='block'; 
+  },3800);
+}
+function renderBlog(){
+  const b = $('blogGrid'); if(!b) return; b.innerHTML = '';
+  POSTS.forEach(p=>{
+    const d = document.createElement('div'); d.className='card';
+    d.style.padding='14px'; d.style.borderRadius='10px'; d.style.background='var(--card)';
+    d.innerHTML = `<h4>${escapeHtml(p.title)}</h4><p style="color:var(--muted)">${escapeHtml(p.excerpt)}</p><div style="margin-top:8px"><button class="btn btn-ghost" onclick="openPost(${p.id})">Oku</button></div>`;
+    b.appendChild(d);
+  });
+}
+function openPost(id){
+  const p = POSTS.find(x=>x.id===id);
+  if(!p) return;
+  openModal(p.title, `<p style="color:var(--muted)">${escapeHtml(p.excerpt)}</p><p style="margin-top:8px">Detaylı içerik demo metnidir.</p>`);
+}
+function renderGallery(){
+  const g = $('galleryGrid'); if(!g) return; g.innerHTML = '';
+  // örnek "öncesi/sonrası" görselleri - placeholder olarak via.placeholder kullanıldı
+  const images = [
+    'https://via.placeholder.com/800x600?text=Öncesi+1',
+    'https://via.placeholder.com/800x600?text=Sonrası+1',
+    'https://via.placeholder.com/800x600?text=Öncesi+2',
+    'https://via.placeholder.com/800x600?text=Sonrası+2',
+    'https://via.placeholder.com/800x600?text=Öncesi+3',
+    'https://via.placeholder.com/800x600?text=Sonrası+3',
+    'https://via.placeholder.com/800x600?text=Öncesi+4',
+    'https://via.placeholder.com/800x600?text=Sonrası+4'
+  ];
+  images.forEach(src=>{
+    const div = document.createElement('div'); div.className='tile';
+    div.style.backgroundImage = `url('${src}')`;
+    div.addEventListener('click', ()=> openLightbox(src));
+    g.appendChild(div);
+  });
+}
+
+/* ============== FAQ toggle ============== */
+function toggleFaq(el){
+  const a = el.nextElementSibling;
+  a.style.display = (a.style.display === 'block') ? 'none' : 'block';
+}
+
+/* ============== QUICK FORM & CONTACT ============== */
+function openQuick(){ 
+  // Modal içi kısa form; varsa yan panel değerleri modal formda öntanımlı gösteriliyor.
+  const modelVal = $('quick_model') ? $('quick_model').value : '';
+  const svcVal = $('quick_service') ? $('quick_service').value : '';
+  const html = `<div style="padding:8px">
+    <label class="small">Model</label>
+    <input id="quick_model_modal" placeholder="Model" value="${escapeHtml(modelVal)}" style="width:100%;padding:8px;margin-top:8px">
+    <label class="small" style="margin-top:8px">Hizmet</label>
+    <select id="quick_service_modal" style="width:100%;padding:8px;margin-top:8px">
+      <option ${svcVal===''?'selected':''}>Seçiniz — Hizmet</option>
+      <option ${svcVal==='Ekran Değişimi'?'selected':''}>Ekran Değişimi</option>
+      <option ${svcVal==='Batarya Değişimi'?'selected':''}>Batarya Değişimi</option>
+      <option ${svcVal==='Yazılım & Veri Kurtarma'?'selected':''}>Yazılım & Veri Kurtarma</option>
+    </select>
+    <div style="margin-top:12px;display:flex;gap:8px"><button class="btn btn-primary" onclick="submitQuick()">Gönder</button><button class="btn btn-ghost" onclick="closeModal()">İptal</button></div>
+  </div>`;
+  openModal('Hızlı Teklif', html);
+}
+function submitQuick(){
+  // modal içindeki inputları öncelikle kullan, yoksa sayfadaki quick_model/quick_service alanlarını kullan
+  let model = $('quick_model_modal') ? $('quick_model_modal').value.trim() : ($('quick_model')? $('quick_model').value.trim() : '');
+  let svc = $('quick_service_modal') ? $('quick_service_modal').value : ($('quick_service')? $('quick_service').value : '');
+  if(!model && !svc){ toast('Lütfen model veya hizmet bilgisi girin'); return; }
+  toast(`${svc || 'Hizmet'} talebiniz alındı: ${model || 'Belirtilmedi'}`);
+  closeModal();
+}
+if(document.getElementById('contactForm')){
+  document.getElementById('contactForm').addEventListener('submit', function(e){ e.preventDefault(); toast('Mesajınız alındı. Teşekkürler!'); this.reset(); });
+}
+
+/* ============== LIGHTBOX ============== */
+function openLightbox(src){ const lb = $('lightbox'); const img = $('lightImage'); if(img) img.src = src || ''; if(lb) lb.style.display = 'flex'; }
+function closeLightbox(){ const lb = $('lightbox'); if(lb) lb.style.display = 'none'; }
+const lb = $('lightbox');
+if(lb){
+  lb.addEventListener('click', (e)=>{ if(e.target === lb || e.target.id==='lightImage') closeLightbox(); });
+}
+
+/* ============== SEARCH & FILTER HOOKS ============== */
+if($('filterSearch')) $('filterSearch').addEventListener('input', ()=> renderProducts(productsPage));
+if($('filterBrand')) $('filterBrand').addEventListener('change', ()=> renderProducts(productsPage));
+if($('sortBy')) $('sortBy').addEventListener('change', ()=> renderProducts(productsPage));
+if($('globalSearch')) $('globalSearch').addEventListener('input', (e)=>{ if($('filterSearch')){ $('filterSearch').value = e.target.value; renderProducts(productsPage); } });
+
+/* ============== COUNTDOWN ================== */
+function initCountdown(endDate){
+  function update(){
+    const now = new Date().getTime();
+    const diff = endDate - now;
+    const cd = $('countdown');
+    if(!cd) return;
+    if(diff <= 0){ cd.innerHTML = '<div class="small-muted">Kampanya sona erdi</div>'; return; }
+    const days = Math.floor(diff/(1000*60*60*24));
+    const hours = Math.floor((diff%(1000*60*60*24))/(1000*60*60));
+    const mins = Math.floor((diff%(1000*60*60))/(1000*60));
+    const secs = Math.floor((diff%(1000*60))/1000);
+    $('cdDays').innerText = days; $('cdHours').innerText = hours; $('cdMins').innerText = mins; $('cdSecs').innerText = secs;
+  }
+  update(); setInterval(update,1000);
+}
+
+/* ============== THEME & LANG ================== */
+function applyTheme(){
+  if(themeLight) document.body.classList.add('light'); else document.body.classList.remove('light');
+  safeSet('theme_demo_v2', themeLight);
+}
+if($('themeBtn')) $('themeBtn').addEventListener('click', ()=>{ themeLight = !themeLight; applyTheme(); toast(themeLight ? 'Aydınlık tema etkin' : 'Karanlık tema etkin'); });
+
+if($('langBtn')) $('langBtn').addEventListener('click', ()=>{ lang = (lang==='tr' ? 'en' : 'tr'); safeSet('lang_demo_v2', lang); updateLang(); toast(lang === 'tr' ? 'Türkçe' : 'English'); });
+
+function updateLang(){
+  if(lang==='tr'){
+    // keep Turkish labels (already set)
+    if($('tagline')) $('tagline').innerText = 'Profesyonel servis — garantiyle';
+  } else {
+    if($('tagline')) $('tagline').innerText = 'Professional service — with warranty';
+  }
+}
+
+/* ============== INIT BOOT ============== */
+function init(){
+  // initial render
+  renderProducts(productsPage);
+  renderReviews();
+  renderBlog();
+  renderGallery();
+  updateFab();
+  if(document.getElementById('year')) document.getElementById('year').innerText = new Date().getFullYear();
+  applyTheme();
+  updateLang();
+
+  // countdown: 3 days from now
+  const now = new Date(); const end = new Date(now.getTime() + 3*24*60*60*1000 + 5*60*60*1000);
+  initCountdown(end.getTime());
+}
+init();
+
+/* ============== UTILITY & EXPOSURE ============== */
+window.addToCart = addToCart;
+window.openProduct = openProduct;
+window.openAdmin = openAdmin;
+window.toggleCartPanel = toggleCartPanel;
+window.openQuick = openQuick;
+window.openPaymentDemo = openPaymentDemo;
+window.closePaymentDemo = closePaymentDemo;
+
+/* save some state on unload */
+window.addEventListener('beforeunload', ()=>{ safeSet('prod_demo_v2', PRODUCTS); safeSet('cart_demo_v2', CART); safeSet('lang_demo_v2', lang); safeSet('theme_demo_v2', themeLight); });
+
+/* keyboard close */
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeModal(); closeLightbox(); closeCartPanel(); const pd=document.getElementById('paymentDemo'); if(pd) pd.style.display='none'; } });
+</script>
+</body>
+</html>
